@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3efe8;
+    line-height: 1.5;
+}
+
+/* HEADER MOBILE FIRST */
+header {
+    background: #5f2e08;
+    color: #fdfaf5;
+    padding: 10px;
+}
+
+.contenedor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.logo {
+    height: 45px;
+}
+
+/* MENÚ HAMBURGUESA */
+.menu-toggle {
+    font-size: 26px;
+    background: none;
+    border: none;
+    color: #fdfaf5;
+    cursor: pointer;
+}
+
+nav {
+    width: 100%;
+    display: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+nav a {
+    color: #fdfaf5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* PERFIL */
+.perfil {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+    padding: 20px;
+    background: #fff8ef;
+    margin: 15px;
+    border-radius: 10px;
+}
+
+.perfil img {
+    width: 110px;
+    border-radius: 50%;
+    margin: auto;
+}
+
+/* Bimestres */
+.titulo-seccion {
+    text-align: center;
+    margin: 15px;
+    font-size: 1.4rem;
+    color: #b39136;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 15px;
+}
+
+.card {
+    background: #9e8533;
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+    border: 1px solid #d8c2a8;
+}
+
+.card:active {
+    transform: scale(0.97);
+}
+
+/* FOOTER */
+footer {
+    background: #be9c2c;
+    color: #fdfaf5;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Animaciones */
+.animar {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.animar.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 📱 TABLET */
+@media (min-width: 600px) {
+
+    .perfil {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 💻 PC */
+@media (min-width: 900px) {
+
+    .menu-toggle {
+        display: none;
+    }
+
+    nav {
+        display: block !important;
+        width: auto;
+    }
+
+    nav ul {
+        flex-direction: row;
+    }
+
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(139, 94, 60, 0.4), transparent);
+    transition: 0.6s;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+@keyframes rebote {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.card:hover {
+    animation: rebote 0.4s ease;
+}
+
+.animar {
+    opacity: 0;
+    transform: scale(0.8) translateY(40px);
+    transition: all 0.7s cubic-bezier(.17,.67,.3,1.3);
+}
+
+.animar.visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+nav {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    background: #8b5e3c;
+}
+
+nav.activo {
+    max-height: 300px;
+}
